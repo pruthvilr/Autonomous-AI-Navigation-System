@@ -67,6 +67,14 @@ def main():
             step += 1
         else:
             robot_pos = goal if path else start
+        
+        # Draw the full Path (so we can see what the AI planned)
+        if path:
+            for p in path:
+                pygame.draw.rect(screen, COLOR_PATH, 
+                                 (p[0]*CELL_SIZE + CELL_SIZE//3, 
+                                  p[1]*CELL_SIZE + CELL_SIZE//3, 
+                                  CELL_SIZE//3, CELL_SIZE//3))
 
         # Draw the Robot (Yellow Circle)
         pygame.draw.circle(screen, COLOR_ROBOT, 

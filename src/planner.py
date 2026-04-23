@@ -5,9 +5,6 @@ class AStarPlanner:
         self.width = width
         self.height = height
 
-    def heuristic(self, a, b):
-        return abs(a[0] - b[0]) + abs(a[1] - b[1])
-
     def get_path(self, start, goal, obstacles):
         open_list = []
         heapq.heappush(open_list, (0, start))
@@ -26,12 +23,13 @@ class AStarPlanner:
             for dx, dy in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
                 neighbor = (current[0] + dx, current[1] + dy)
                 if 0 <= neighbor[0] < self.width and 0 <= neighbor[1] < self.height:
-                    if neighbor in obstacles:
-                        continue
-                    tentative_g_score = g_score[current] + 1
-                    if tentative_g_score < g_score.get(neighbor, float('inf')):
+                    if neighbor in obstacles: continue # The AI "sees" the wall
+                    
+                    temp_g = g_score[current] + 1
+                    if neighbor not in g_score or temp_g < g_score[neighbor]:
                         came_from[neighbor] = current
-                        g_score[neighbor] = tentative_g_score
-                        f_score = tentative_g_score + self.heuristic(neighbor, goal)
-                        heapq.heappush(open_list, (f_score, neighbor))
+                        g_score[neighbor] = temp_g
+                        # f = g (cost so far) + h (distance to goal)
+                        f = temp_g + abs(goal[0]-neighbor[0]) + abs(goal[1]-neighbor[1])
+                        heapq.heappush(open_list, (f, neighbor))
         return None
